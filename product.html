@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>제품·기술 - 이음코어 (IEUMCORE) AGBS</title>
+
+    <!-- SEO 기본 메타태그 -->
+    <meta name="description" content="AGBS 1U 하드웨어 설계, 전용 제어 보드, 웹 관제 및 CLI 연동 화면, 등록특허 제10-2821755호와 제품소개서를 확인하세요.">
+    <meta name="keywords" content="AGBS제품사양, 1U물리에어갭, 특허제10-2821755호, 웹관제, CLI연동, 이음코어">
+    <meta name="author" content="이음코어 (IEUMCORE)">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.ieumcore.co.kr/product.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="제품·기술 | 이음코어 AGBS">
+    <meta property="og:description" content="1U 물리 격리 하드웨어, 관제·CLI 연동 구조 및 등록특허 제10-2821755호 안내.">
+    <meta property="og:url" content="https://www.ieumcore.co.kr/product.html">
+    <meta property="og:site_name" content="이음코어">
+    <meta property="og:image" content="https://www.ieumcore.co.kr/images/agbs-web-main.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" href="images/favicon.png" type="image/png">
+
+    <!-- Pretendard WebFont -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+    <style>
+        :root {
+            --primary: #00A3E0;
+            --primary-dark: #0077A8;
+            --navy-dark: #0f172a;
+            --navy-card: #1e293b;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+        }
+
+        body {
+            color: var(--text-main);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Common Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 84px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 26px;
+            list-style: none;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .nav-menu a {
+            padding: 6px 2px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--primary);
+        }
+
+        .nav-menu a.active {
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .btn-nav-pdf {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 16px;
+            background-color: var(--navy-dark);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-nav-pdf:hover {
+            background-color: var(--primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--navy-dark);
+        }
+
+        /* Page Banner */
+        .page-banner {
+            padding-top: 148px;
+            padding-bottom: 72px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 14px;
+        }
+
+        .page-banner h1 {
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 14px;
+            letter-spacing: -0.5px;
+        }
+
+        .page-banner h1 span {
+            color: var(--primary);
+        }
+
+        .page-banner p {
+            font-size: 17px;
+            color: #cbd5e1;
+            max-width: 760px;
+        }
+
+        /* Sections */
+        section {
+            padding: 88px 0;
+        }
+
+        .bg-light-sec {
+            background-color: var(--bg-light);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header .tag {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--navy-dark);
+            margin-bottom: 12px;
+            letter-spacing: -0.4px;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        /* Hardware & IP Grid */
+        .hw-ip-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .spec-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .spec-card h3 {
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: 12px;
+        }
+
+        .spec-card > p {
+            font-size: 15px;
+            color: #475569;
+            margin-bottom: 20px;
+        }
+
+        .spec-list {
+            list-style: none;
+            margin-bottom: 24px;
+        }
+
+        .spec-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+            color: #334155;
+        }
+
+        .spec-list li:last-child {
+            border-bottom: none;
+        }
+
+        .pcb-preview {
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        /* 원본 크기(294x259) 그대로 표시하여 PCB 세부 패턴 노출 방지 */
+        .pcb-preview img {
+            width: 294px;
+            height: 259px;
+            max-width: 100%;
+            object-fit: none;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            flex-shrink: 0;
+        }
+
+        .pcb-meta h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: 6px;
+        }
+
+        .pcb-meta p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .patent-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .patent-card img {
+            max-width: 100%;
+            width: 320px;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 14px;
+        }
+
+        .patent-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: 4px;
+        }
+
+        .patent-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Software & Operation Grid */
+        .sw-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 28px;
+        }
+
+        .sw-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+        }
+
+        .sw-card .web-img {
+            width: 100%;
+            aspect-ratio: 1794 / 889;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 18px;
+        }
+
+        .sw-card .cli-wrap {
+            background: #0f172a;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* 원본 크기(752x602) 유지로 로그 글자 선명도 확보 */
+        .sw-card .cli-wrap img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+
+        .sw-card h3 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: 8px;
+        }
+
+        .sw-card p {
+            font-size: 14px;
+            color: #475569;
+        }
+
+        /* Brochure Banner */
+        .brochure-banner {
+            background: var(--navy-dark);
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 36px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .brochure-banner h3 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .brochure-banner p {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 24px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Common Footer */
+        footer {
+            background-color: var(--navy-dark);
+            color: #94a3b8;
+            padding: 76px 0 36px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 48px;
+            margin-bottom: 52px;
+        }
+
+        .footer-info h3 {
+            color: #ffffff;
+            font-size: 20px;
+            margin-bottom: 14px;
+        }
+
+        .footer-info p {
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .contact-box {
+            background: var(--navy-card);
+            padding: 28px;
+            border-radius: 14px;
+            border: 1px solid #334155;
+        }
+
+        .contact-box h4 {
+            color: #ffffff;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .contact-box p {
+            font-size: 14px;
+            margin-bottom: 18px;
+            color: #cbd5e1;
+        }
+
+        .footer-btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-footer-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            color: #ffffff;
+            background: transparent;
+            transition: all 0.2s ease;
+        }
+
+        .btn-footer-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            padding-top: 28px;
+            text-align: center;
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 960px) {
+            .hw-ip-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-right {
+                position: fixed;
+                top: 84px;
+                left: 0;
+                right: 0;
+                background: #ffffff;
+                border-bottom: 1px solid var(--border-color);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px 24px;
+                gap: 16px;
+                display: none;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            }
+
+            .nav-right.open {
+                display: flex;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                gap: 14px;
+                width: 100%;
+            }
+
+            .btn-nav-pdf {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header { height: 74px; }
+            .nav-right { top: 74px; }
+            .logo img { height: 42px; }
+            .page-banner { padding-top: 118px; padding-bottom: 52px; }
+            .page-banner h1 { font-size: 30px; }
+            .section-header h2 { font-size: 26px; }
+            .pcb-preview { flex-direction: column; align-items: flex-start; }
+            .brochure-banner { padding: 28px 24px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Common Header -->
+    <header>
+        <div class="container">
+            <div class="nav-inner">
+                <a href="index.html" class="logo">
+                    <img src="images/logo.png" alt="이음코어 로고">
+                </a>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="메뉴 열기">☰</button>
+                <div class="nav-right" id="navRight">
+                    <ul class="nav-menu">
+                        <li><a href="index.html">홈</a></li>
+                        <li><a href="how-it-works.html">동작 원리</a></li>
+                        <li><a href="product.html" class="active">제품·기술</a></li>
+                        <li><a href="resilience.html">사이버복원력</a></li>
+                        <li><a href="contact.html">도입 문의</a></li>
+                    </ul>
+                    <a href="docs/Product_Brochure.pdf" target="_blank" download class="btn-nav-pdf">제품소개서 (PDF)</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <p class="breadcrumb">홈 / 제품·기술</p>
+            <h1>1U 물리 차폐 하드웨어와<br><span>기존 인프라 즉시 연동</span></h1>
+            <p>
+                강전·약전 차폐 1U 섀시, 전용 제어 보드, 웹 관제 및 CLI 스크립트 연동, 그리고 등록특허 제10-2821755호까지 현장에 바로 적용할 수 있게 구성했습니다.
+            </p>
+        </div>
+    </section>
+
+    <!-- Hardware & IP -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <span class="tag">Hardware &amp; IP</span>
+                <h2>실물 기반 설계와 확보된 지식재산권</h2>
+                <p>전력 제어와 네트워크 격리를 결합한 독자 아키텍처로 하드웨어 신뢰성과 권리를 확보했습니다.</p>
+            </div>
+
+            <div class="hw-ip-grid">
+                <div class="spec-card">
+                    <h3>1U 물리 격리 하드웨어 아키텍처</h3>
+                    <p>
+                        표준 서버 랙 환경에 맞춘 1U 폼팩터 기반으로, 전력 스위칭 계통과 신호·네트워크 계통을 분리하여 안정적인 물리 격리를 구현합니다.
+                    </p>
+                    <ul class="spec-list">
+                        <li><strong>폼팩터:</strong> 1U 랙 마운트 규격 및 강전·약전 분리 차폐 구조</li>
+                        <li><strong>제어 방식:</strong> 하드웨어 인터락 기반 경로 전환 및 상태 검증</li>
+                        <li><strong>인프라 호환:</strong> 기존 NAS·스토리지 및 백업 소프트웨어 유지(Zero Lock-in)</li>
+                    </ul>
+                    <div class="pcb-preview">
+                        <img src="images/agbs-pcb-main.jpeg" alt="AGBS 메인 제어 보드 참고 이미지">
+                        <div class="pcb-meta">
+                            <h4>전용 메인 제어 보드 (참고 이미지)</h4>
+                            <p>회로 상세 구성 보호를 위해 축소된 참고 이미지로 제공됩니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="patent-card">
+                    <img src="images/patent-10-2821755.jpeg" alt="특허 제10-2821755호 등록증">
+                    <h4>등록특허 제10-2821755호</h4>
+                    <p>데이터 격리보관 자동화 시스템</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Software & Operation -->
+    <section class="bg-light-sec">
+        <div class="container">
+            <div class="section-header">
+                <span class="tag">Software &amp; Operation</span>
+                <h2>무인 자동화 연동과 실시간 웹 관제</h2>
+                <p>기존 백업 스케줄과 연동해 매일 정해진 시각에 자동으로 격리·동기화를 수행하고 상태를 모니터링합니다.</p>
+            </div>
+
+            <div class="sw-grid">
+                <div class="sw-card">
+                    <img src="images/agbs-web-main.jpg" alt="AGBS 웹 관제 화면" class="web-img">
+                    <h3>실시간 웹 관제 및 상태 모니터링</h3>
+                    <p>
+                        독립망(Air-Gap) 격리 상태와 전환 이력을 브라우저에서 직관적으로 확인하며 무인 운용 환경을 관리할 수 있습니다.
+                    </p>
+                </div>
+                <div class="sw-card">
+                    <div class="cli-wrap">
+                        <img src="images/agbs-cli-log.png" alt="AGBS CLI 실행 및 로그 화면">
+                    </div>
+                    <h3>CLI 스크립트 연동 및 실행 로그</h3>
+                    <p>
+                        기존 백업 작업 전·후(Pre/Post) 명령과 스크립트로 연동되어 수동 개입 없이 자동 스위칭과 동기화 이력을 기록합니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brochure Download CTA -->
+    <section>
+        <div class="container">
+            <div class="brochure-banner">
+                <div>
+                    <h3>AGBS 제품소개서 (PDF) 확인하기</h3>
+                    <p>작동 메커니즘, 하드웨어·소프트웨어 구성과 도입 개요를 한눈에 볼 수 있는 제품소개서입니다.</p>
+                </div>
+                <a href="docs/Product_Brochure.pdf" target="_blank" download class="btn btn-primary">제품소개서 다운로드 (PDF)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Common Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h3>이음코어 | IEUMCORE</h3>
+                    <p>
+                        보안은 창과 방패의 싸움입니다. 창이 닿지 않는 0V 물리적 보호로 기업의 마지막 데이터를 지킵니다.<br>
+                        등록특허 제10-2821755호 (데이터 격리보관 자동화 시스템)
+                    </p>
+                    <div class="footer-links">
+                        <a href="index.html">홈</a>
+                        <a href="how-it-works.html">동작 원리</a>
+                        <a href="product.html">제품·기술</a>
+                        <a href="resilience.html">사이버복원력</a>
+                        <a href="contact.html">도입 문의</a>
+                        <a href="diagram.html" target="_blank">동작 시연</a>
+                    </div>
+                </div>
+                <div class="contact-box">
+                    <h4>도입 상담 및 자료 다운로드</h4>
+                    <p>기술 검토, 실물 시연(PoC) 문의 및 제품소개서 PDF를 확인하실 수 있습니다.</p>
+                    <div class="footer-btn-group">
+                        <a href="docs/Product_Brochure.pdf" target="_blank" download class="btn btn-primary" style="width: 100%; padding: 12px 20px; font-size: 14px;">제품소개서 다운로드 (PDF)</a>
+                        <a href="contact.html" class="btn-footer-outline">도입 및 기술 문의하기</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>이음코어 (IEUMCORE) | 경상남도 창원시 마산합포구 합포로 183-1 2층 | TEL: 010-5168-8777 | EMAIL: contact@ieumcore.co.kr</p>
+                <p>&copy; 2026 IEUMCORE. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navRight = document.getElementById('navRight');
+        if (mobileToggle && navRight) {
+            mobileToggle.addEventListener('click', () => {
+                navRight.classList.toggle('open');
+            });
+        }
+    </script>
+</body>
+</html>

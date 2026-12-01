@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>동작 원리 - 이음코어 (IEUMCORE) AGBS</title>
+
+    <!-- SEO 기본 메타태그 -->
+    <meta name="description" content="AGBS의 스위치 OFF 0V 물리 단선, 220V 하드웨어 인터락 교차 격리, 폐쇄망 Pull 동기화 메커니즘과 실시간 시연을 확인하세요.">
+    <meta name="keywords" content="AGBS동작원리, 0V물리단선, 하드웨어인터락, Pull동기화, 에어갭작동원리, 이음코어">
+    <meta name="author" content="이음코어 (IEUMCORE)">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.ieumcore.co.kr/how-it-works.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="동작 원리 | 이음코어 AGBS">
+    <meta property="og:description" content="평상시 0V 물리 차단과 백업 전후 교차 격리 메커니즘으로 완성하는 물리 에어갭.">
+    <meta property="og:url" content="https://www.ieumcore.co.kr/how-it-works.html">
+    <meta property="og:site_name" content="이음코어">
+    <meta property="og:image" content="https://www.ieumcore.co.kr/images/agbs-operation-v2.png">
+
+    <!-- Favicon -->
+    <link rel="icon" href="images/favicon.png" type="image/png">
+
+    <!-- Pretendard WebFont -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+    <style>
+        :root {
+            --primary: #00A3E0;
+            --primary-dark: #0077A8;
+            --navy-dark: #0f172a;
+            --navy-card: #1e293b;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --border-color: #e2e8f0;
+            --state-a: #2563eb;
+            --state-b: #059669;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+        }
+
+        body {
+            color: var(--text-main);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Common Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 84px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 26px;
+            list-style: none;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .nav-menu a {
+            padding: 6px 2px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--primary);
+        }
+
+        .nav-menu a.active {
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .btn-nav-pdf {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 16px;
+            background-color: var(--navy-dark);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-nav-pdf:hover {
+            background-color: var(--primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--navy-dark);
+        }
+
+        /* Page Banner */
+        .page-banner {
+            padding-top: 148px;
+            padding-bottom: 72px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 14px;
+        }
+
+        .page-banner h1 {
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 14px;
+            letter-spacing: -0.5px;
+        }
+
+        .page-banner h1 span {
+            color: var(--primary);
+        }
+
+        .page-banner p {
+            font-size: 17px;
+            color: #cbd5e1;
+            max-width: 760px;
+        }
+
+        /* Sections */
+        section {
+            padding: 88px 0;
+        }
+
+        .bg-light-sec {
+            background-color: var(--bg-light);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header .tag {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--navy-dark);
+            margin-bottom: 12px;
+            letter-spacing: -0.4px;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        /* Shift Cards */
+        .shift-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+        }
+
+        .shift-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .shift-card .badge {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .shift-card.off .badge {
+            background: #ecfdf5;
+            color: var(--state-b);
+        }
+
+        .shift-card.on .badge {
+            background: #eff6ff;
+            color: var(--state-a);
+        }
+
+        .shift-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: 12px;
+        }
+
+        .shift-card p {
+            color: #475569;
+            font-size: 15px;
+        }
+
+        /* Visual Cards */
+        .visual-box {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+            margin-bottom: 36px;
+        }
+
+        .visual-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .visual-caption {
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        .step-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 28px;
+        }
+
+        .step-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+        }
+
+        .step-card img {
+            width: 100%;
+            aspect-ratio: 1794 / 889;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 18px;
+        }
+
+        .step-card .step-label {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .step-card.pre .step-label { color: var(--state-a); }
+        .step-card.post .step-label { color: var(--state-b); }
+
+        .step-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: 10px;
+        }
+
+        .step-card p {
+            font-size: 15px;
+            color: #475569;
+        }
+
+        /* Interlock & Demo Box */
+        .interlock-box {
+            background: var(--navy-dark);
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .interlock-box h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .interlock-box p {
+            color: #cbd5e1;
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        .interlock-points {
+            list-style: none;
+            color: #e2e8f0;
+            font-size: 14px;
+        }
+
+        .interlock-points li {
+            margin-bottom: 8px;
+            padding-left: 18px;
+            position: relative;
+        }
+
+        .interlock-points li::before {
+            content: "•";
+            color: var(--primary);
+            position: absolute;
+            left: 0;
+            font-weight: 800;
+        }
+
+        .demo-panel {
+            background: var(--navy-card);
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 28px;
+            text-align: center;
+        }
+
+        .demo-panel h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .demo-panel p {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 24px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Common Footer */
+        footer {
+            background-color: var(--navy-dark);
+            color: #94a3b8;
+            padding: 76px 0 36px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 48px;
+            margin-bottom: 52px;
+        }
+
+        .footer-info h3 {
+            color: #ffffff;
+            font-size: 20px;
+            margin-bottom: 14px;
+        }
+
+        .footer-info p {
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .contact-box {
+            background: var(--navy-card);
+            padding: 28px;
+            border-radius: 14px;
+            border: 1px solid #334155;
+        }
+
+        .contact-box h4 {
+            color: #ffffff;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .contact-box p {
+            font-size: 14px;
+            margin-bottom: 18px;
+            color: #cbd5e1;
+        }
+
+        .footer-btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-footer-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            color: #ffffff;
+            background: transparent;
+            transition: all 0.2s ease;
+        }
+
+        .btn-footer-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            padding-top: 28px;
+            text-align: center;
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 900px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-right {
+                position: fixed;
+                top: 84px;
+                left: 0;
+                right: 0;
+                background: #ffffff;
+                border-bottom: 1px solid var(--border-color);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px 24px;
+                gap: 16px;
+                display: none;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            }
+
+            .nav-right.open {
+                display: flex;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                gap: 14px;
+                width: 100%;
+            }
+
+            .btn-nav-pdf {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .interlock-box {
+                grid-template-columns: 1fr;
+                padding: 28px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header { height: 74px; }
+            .nav-right { top: 74px; }
+            .logo img { height: 42px; }
+            .page-banner { padding-top: 118px; padding-bottom: 52px; }
+            .page-banner h1 { font-size: 30px; }
+            .section-header h2 { font-size: 26px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Common Header -->
+    <header>
+        <div class="container">
+            <div class="nav-inner">
+                <a href="index.html" class="logo">
+                    <img src="images/logo.png" alt="이음코어 로고">
+                </a>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="메뉴 열기">☰</button>
+                <div class="nav-right" id="navRight">
+                    <ul class="nav-menu">
+                        <li><a href="index.html">홈</a></li>
+                        <li><a href="how-it-works.html" class="active">동작 원리</a></li>
+                        <li><a href="product.html">제품·기술</a></li>
+                        <li><a href="resilience.html">사이버복원력</a></li>
+                        <li><a href="contact.html">도입 문의</a></li>
+                    </ul>
+                    <a href="docs/Product_Brochure.pdf" target="_blank" download class="btn-nav-pdf">제품소개서 (PDF)</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <p class="breadcrumb">홈 / 동작 원리</p>
+            <h1>스위치 OFF의 재정의로 완성하는<br><span>물리적 에어갭 교차 격리</span></h1>
+            <p>
+                평상시 꺼짐(OFF) 상태에 안전 역할을 부여하고, 백업 전후 220V 하드웨어 인터락과 폐쇄망 Pull 이관으로 0V 물리 단선을 구현합니다.
+            </p>
+        </div>
+    </section>
+
+    <!-- Concept Shift -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <span class="tag">Perspective Shift</span>
+                <h2>꺼짐(OFF) 상태에 안전 역할을 부여하다</h2>
+                <p>항상 연결된 채 방화벽·권한으로 막는 것이 아니라, 물리적으로 전원과 회선을 끊어 공격 경로 자체를 없앱니다.</p>
+            </div>
+
+            <div class="shift-grid">
+                <div class="shift-card off">
+                    <span class="badge">평상시 · 99% 시간</span>
+                    <h3>0V 물리 단선 및 폐쇄망 동기화 상태</h3>
+                    <p>
+                        외부 업무망과 2차 안전 금고 경로가 물리적으로 단절된 상태입니다. 외부 공격자가 내부망을 장악하더라도 전원과 선로가 끊긴 금고에는 패킷이 도달할 수 없습니다.
+                    </p>
+                </div>
+                <div class="shift-card on">
+                    <span class="badge">백업 시점 · 단기</span>
+                    <h3>한시적 경로 전환 및 교차 격리</h3>
+                    <p>
+                        스케줄에 따라 필요한 경로만 한시적으로 연결하고, 백업 완료 즉시 원래의 0V 격리 상태로 복귀합니다. 스토리지 본체 전원은 유지한 채 네트워크 스위치 경로를 안전하게 제어합니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cross Isolation Mechanism -->
+    <section class="bg-light-sec">
+        <div class="container">
+            <div class="section-header">
+                <span class="tag">Cross Isolation</span>
+                <h2>움직이는 다리(브리지) 교차 격리 메커니즘</h2>
+                <p>내부망 백업 수신과 폐쇄망 데이터 이관이 동시에 이루어지지 않도록 물리적으로 교차 전환합니다.</p>
+            </div>
+
+            <div class="visual-box">
+                <img src="images/agbs-operation-v2.png" alt="AGBS 교차 격리 메커니즘 전체 도식">
+                <p class="visual-caption">AGBS 교차 격리 구조: 1단계 내부망 백업 수신 후 2단계 내부망 차단 및 폐쇄망 Pull 동기화</p>
+            </div>
+
+            <div class="step-grid">
+                <div class="step-card pre">
+                    <img src="images/agbs-pre-job.jpeg" alt="Pre-Job 내부망 백업 상태">
+                    <span class="step-label">STEP 01 · PRE-JOB</span>
+                    <h3>1단계: 내부망 백업 (2차 금고 0V 차단)</h3>
+                    <p>
+                        내부망과 1차 NAS 경로가 연결되어 백업 데이터를 수신하는 동안, 2차 안전 금고 쪽 경로는 0V로 완전 차단되어 외부/내부망과의 접점이 원천 차단됩니다.
+                    </p>
+                </div>
+                <div class="step-card post">
+                    <img src="images/agbs-post-job.jpeg" alt="Post-Job 폐쇄망 Pull 동기화 상태">
+                    <span class="step-label">STEP 02 · POST-JOB</span>
+                    <h3>2단계: 폐쇄망 Pull 이관 (내부망 0V 단절)</h3>
+                    <p>
+                        백업 완료 후 1차 NAS를 내부망에서 0V 물리 단선하여 에어갭을 완성한 뒤, 외부 경로가 봉쇄된 독립망 내에서 2차 NAS가 데이터를 능동적으로 Pull 수집합니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interlock & Interactive Demo -->
+    <section>
+        <div class="container">
+            <div class="interlock-box">
+                <div>
+                    <h3>220V 하드웨어 인터락 &amp; Pull 동기화</h3>
+                    <p>
+                        소프트웨어 명령이나 설정 실수만으로 양쪽 경로가 동시에 통전되지 않도록 하드웨어 레벨에서 인터락을 구성했습니다.
+                    </p>
+                    <ul class="interlock-points">
+                        <li>두 경로의 동시 연결을 물리 구조로 차단(동시 통전 0.0%)</li>
+                        <li>1차 저장소 침해 가능성을 전제로 독립망 내 2차 NAS가 Pull 방식으로 수집</li>
+                        <li>기존 백업 SW·NAS 스케줄러와 Pre/Post 명령 연동 지원</li>
+                    </ul>
+                </div>
+                <div class="demo-panel">
+                    <h4>작동 원리 인터랙티브 시연</h4>
+                    <p>단계별 스위치 전환과 0V 격리·동기화 흐름을 화면에서 직접 확인해 보세요.</p>
+                    <a href="diagram.html" target="_blank" class="btn btn-primary" style="width: 100%;">시연 다이어그램 열기</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Common Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h3>이음코어 | IEUMCORE</h3>
+                    <p>
+                        보안은 창과 방패의 싸움입니다. 창이 닿지 않는 0V 물리적 보호로 기업의 마지막 데이터를 지킵니다.<br>
+                        등록특허 제10-2821755호 (데이터 격리보관 자동화 시스템)
+                    </p>
+                    <div class="footer-links">
+                        <a href="index.html">홈</a>
+                        <a href="how-it-works.html">동작 원리</a>
+                        <a href="product.html">제품·기술</a>
+                        <a href="resilience.html">사이버복원력</a>
+                        <a href="contact.html">도입 문의</a>
+                        <a href="diagram.html" target="_blank">동작 시연</a>
+                    </div>
+                </div>
+                <div class="contact-box">
+                    <h4>도입 상담 및 자료 다운로드</h4>
+                    <p>기술 검토, 실물 시연(PoC) 문의 및 제품소개서 PDF를 확인하실 수 있습니다.</p>
+                    <div class="footer-btn-group">
+                        <a href="docs/Product_Brochure.pdf" target="_blank" download class="btn btn-primary" style="width: 100%; padding: 12px 20px; font-size: 14px;">제품소개서 다운로드 (PDF)</a>
+                        <a href="contact.html" class="btn-footer-outline">도입 및 기술 문의하기</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>이음코어 (IEUMCORE) | 경상남도 창원시 마산합포구 합포로 183-1 2층 | TEL: 010-5168-8777 | EMAIL: contact@ieumcore.co.kr</p>
+                <p>&copy; 2026 IEUMCORE. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navRight = document.getElementById('navRight');
+        if (mobileToggle && navRight) {
+            mobileToggle.addEventListener('click', () => {
+                navRight.classList.toggle('open');
+            });
+        }
+    </script>
+</body>
+</html>

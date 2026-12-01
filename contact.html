@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>도입 문의 - 이음코어 (IEUMCORE) AGBS</title>
+
+    <!-- SEO 기본 메타태그 -->
+    <meta name="description" content="이음코어 AGBS 도입 상담, 기술 검토, 실물 시연(PoC), 맞춤 견적 및 파트너십 문의 안내.">
+    <meta name="keywords" content="AGBS도입문의, 물리적에어갭견적, PoC시연문의, 이음코어연락처, NAS백업격리문의">
+    <meta name="author" content="이음코어 (IEUMCORE)">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.ieumcore.co.kr/contact.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="도입 문의 | 이음코어 AGBS">
+    <meta property="og:description" content="기존 인프라 기반 맞춤 구성 상담, 기술 검토 및 실물 시연(PoC) 문의.">
+    <meta property="og:url" content="https://www.ieumcore.co.kr/contact.html">
+    <meta property="og:site_name" content="이음코어">
+    <meta property="og:image" content="https://www.ieumcore.co.kr/images/logo.png">
+
+    <!-- Favicon -->
+    <link rel="icon" href="images/favicon.png" type="image/png">
+
+    <!-- Pretendard WebFont -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+    <style>
+        :root {
+            --primary: #00A3E0;
+            --primary-dark: #0077A8;
+            --navy-dark: #0f172a;
+            --navy-card: #1e293b;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+        }
+
+        body {
+            color: var(--text-main);
+            background-color: var(--bg-white);
+            line-height: 1.65;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Common Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 84px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 26px;
+            list-style: none;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .nav-menu a {
+            padding: 6px 2px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--primary);
+        }
+
+        .nav-menu a.active {
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .btn-nav-pdf {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 16px;
+            background-color: var(--navy-dark);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-nav-pdf:hover {
+            background-color: var(--primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--navy-dark);
+        }
+
+        /* Page Banner */
+        .page-banner {
+            padding-top: 148px;
+            padding-bottom: 72px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 14px;
+        }
+
+        .page-banner h1 {
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 14px;
+            letter-spacing: -0.5px;
+        }
+
+        .page-banner h1 span {
+            color: var(--primary);
+        }
+
+        .page-banner p {
+            font-size: 17px;
+            color: #cbd5e1;
+            max-width: 760px;
+        }
+
+        /* Sections */
+        section {
+            padding: 88px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header .tag {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--navy-dark);
+            margin-bottom: 12px;
+            letter-spacing: -0.4px;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        /* Inquiry Scope Cards */
+        .scope-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+            margin-bottom: 52px;
+        }
+
+        .scope-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 26px;
+        }
+
+        .scope-card .num {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .scope-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: 8px;
+        }
+
+        .scope-card p {
+            font-size: 14px;
+            color: #475569;
+        }
+
+        /* Contact Layout */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .inquiry-form-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 36px;
+            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+        }
+
+        .inquiry-form-card h3 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--navy-dark);
+            margin-bottom: 8px;
+        }
+
+        .inquiry-form-card > p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-main);
+            background: #ffffff;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .info-panel {
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+        }
+
+        .info-panel h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--navy-dark);
+            margin-bottom: 18px;
+        }
+
+        .info-item {
+            padding: 14px 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        .info-item:last-of-type {
+            border-bottom: none;
+            margin-bottom: 20px;
+        }
+
+        .info-item strong {
+            display: block;
+            color: var(--navy-dark);
+            margin-bottom: 4px;
+        }
+
+        .info-item span,
+        .info-item a {
+            color: #475569;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 24px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-outline-dark {
+            background-color: #ffffff;
+            color: var(--navy-dark);
+            border: 1.5px solid #cbd5e1;
+        }
+
+        .btn-outline-dark:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Common Footer */
+        footer {
+            background-color: var(--navy-dark);
+            color: #94a3b8;
+            padding: 76px 0 36px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 48px;
+            margin-bottom: 52px;
+        }
+
+        .footer-info h3 {
+            color: #ffffff;
+            font-size: 20px;
+            margin-bottom: 14px;
+        }
+
+        .footer-info p {
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .contact-box {
+            background: var(--navy-card);
+            padding: 28px;
+            border-radius: 14px;
+            border: 1px solid #334155;
+        }
+
+        .contact-box h4 {
+            color: #ffffff;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .contact-box p {
+            font-size: 14px;
+            margin-bottom: 18px;
+            color: #cbd5e1;
+        }
+
+        .footer-btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-footer-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            color: #ffffff;
+            background: transparent;
+            transition: all 0.2s ease;
+        }
+
+        .btn-footer-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            padding-top: 28px;
+            text-align: center;
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 960px) {
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-right {
+                position: fixed;
+                top: 84px;
+                left: 0;
+                right: 0;
+                background: #ffffff;
+                border-bottom: 1px solid var(--border-color);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px 24px;
+                gap: 16px;
+                display: none;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            }
+
+            .nav-right.open {
+                display: flex;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                gap: 14px;
+                width: 100%;
+            }
+
+            .btn-nav-pdf {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header { height: 74px; }
+            .nav-right { top: 74px; }
+            .logo img { height: 42px; }
+            .page-banner { padding-top: 118px; padding-bottom: 52px; }
+            .page-banner h1 { font-size: 30px; }
+            .section-header h2 { font-size: 26px; }
+            .inquiry-form-card { padding: 24px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Common Header -->
+    <header>
+        <div class="container">
+            <div class="nav-inner">
+                <a href="index.html" class="logo">
+                    <img src="images/logo.png" alt="이음코어 로고">
+                </a>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="메뉴 열기">☰</button>
+                <div class="nav-right" id="navRight">
+                    <ul class="nav-menu">
+                        <li><a href="index.html">홈</a></li>
+                        <li><a href="how-it-works.html">동작 원리</a></li>
+                        <li><a href="product.html">제품·기술</a></li>
+                        <li><a href="resilience.html">사이버복원력</a></li>
+                        <li><a href="contact.html" class="active">도입 문의</a></li>
+                    </ul>
+                    <a href="docs/Product_Brochure.pdf" target="_blank" download class="btn-nav-pdf">제품소개서 (PDF)</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <p class="breadcrumb">홈 / 도입 문의</p>
+            <h1>현장 인프라에 맞춘<br><span>물리 격리 구성 및 시연 문의</span></h1>
+            <p>
+                기존 백업 환경·NAS 구성 검토, 실물 시연(PoC), 맞춤 견적 및 파트너십 협의를 편하게 문의해 주세요.
+            </p>
+        </div>
+    </section>
+
+    <!-- Inquiry Scope & Form -->
+    <section>
+        <div class="container">
+            <div class="scope-grid">
+                <div class="scope-card">
+                    <span class="num">01 · INFRA CHECK</span>
+                    <h3>기존 백업 환경 연동 검토</h3>
+                    <p>현재 운영 중인 스토리지(NAS)와 백업 스케줄 구조를 기준으로 물리 격리 연계 방식을 안내합니다.</p>
+                </div>
+                <div class="scope-card">
+                    <span class="num">02 · LIVE POC</span>
+                    <h3>실물 시연(PoC) 및 기술 설명</h3>
+                    <p>스위치 전환·0V 단선과 동기화 시퀀스를 실제 구성 또는 시연 자료를 통해 확인하실 수 있습니다.</p>
+                </div>
+                <div class="scope-card">
+                    <span class="num">03 · CUSTOM QUOTE</span>
+                    <h3>사업장 규모별 맞춤 견적</h3>
+                    <p>백업 용량과 네트워크 구성에 맞춰 과도한 교체 없이 도입할 수 있는 구성을 제안합니다.</p>
+                </div>
+                <div class="scope-card">
+                    <span class="num">04 · PARTNERSHIP</span>
+                    <h3>유통·SI 및 실증 협력</h3>
+                    <p>서버·스토리지 공급망 연계, 총판·실증 협력 등 비즈니스 제안을 환영합니다.</p>
+                </div>
+            </div>
+
+            <div class="contact-layout">
+                <div class="inquiry-form-card">
+                    <h3>문의 메일 작성</h3>
+                    <p>작성하신 내용은 기본 메일 프로그램(<code>contact@ieumcore.co.kr</code>)과 연결됩니다.</p>
+                    <form id="inquiryForm">
+                        <div class="form-group">
+                            <label for="company">기관 / 기업명</label>
+                            <input type="text" id="company" name="company" placeholder="예: (주)OOO 또는 OOO병원" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="name">담당자명 및 연락처</label>
+                            <input type="text" id="name" name="name" placeholder="예: 홍길동 팀장 / 010-0000-0000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="topic">문의 구분</label>
+                            <select id="topic" name="topic">
+                                <option value="도입 상담 및 맞춤 견적">도입 상담 및 맞춤 견적</option>
+                                <option value="실물 시연(PoC) 및 기술 검토">실물 시연(PoC) 및 기술 검토</option>
+                                <option value="기존 NAS·백업 연동 문의">기존 NAS·백업 연동 문의</option>
+                                <option value="유통·총판 및 협력 파트너십">유통·총판 및 협력 파트너십</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">문의 내용</label>
+                            <textarea id="message" name="message" placeholder="사용 중인 스토리지/백업 환경, 희망 일정이나 궁금하신 점을 적어주세요."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">메일 앱으로 문의 보내기</button>
+                    </form>
+                </div>
+
+                <div class="info-panel">
+                    <h3>이음코어 연락처</h3>
+                    <div class="info-item">
+                        <strong>이메일</strong>
+                        <a href="mailto:contact@ieumcore.co.kr">contact@ieumcore.co.kr</a>
+                    </div>
+                    <div class="info-item">
+                        <strong>전화 문의</strong>
+                        <a href="tel:010-5168-8777">010-5168-8777</a>
+                    </div>
+                    <div class="info-item">
+                        <strong>주소</strong>
+                        <span>경상남도 창원시 마산합포구 합포로 183-1 2층</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>제품소개서</strong>
+                        <span>14페이지 분량의 AGBS 제품소개서 PDF를 내려받을 수 있습니다.</span>
+                    </div>
+                    <a href="docs/Product_Brochure.pdf" target="_blank" download class="btn btn-outline-dark" style="width: 100%;">제품소개서 다운로드 (PDF)</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Common Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h3>이음코어 | IEUMCORE</h3>
+                    <p>
+                        보안은 창과 방패의 싸움입니다. 창이 닿지 않는 0V 물리적 보호로 기업의 마지막 데이터를 지킵니다.<br>
+                        등록특허 제10-2821755호 (데이터 격리보관 자동화 시스템)
+                    </p>
+                    <div class="footer-links">
+                        <a href="index.html">홈</a>
+                        <a href="how-it-works.html">동작 원리</a>
+                        <a href="product.html">제품·기술</a>
+                        <a href="resilience.html">사이버복원력</a>
+                        <a href="contact.html">도입 문의</a>
+                        <a href="diagram.html" target="_blank">동작 시연</a>
+                    </div>
+                </div>
+                <div class="contact-box">
+                    <h4>도입 상담 및 자료 다운로드</h4>
+                    <p>기술 검토, 실물 시연(PoC) 문의 및 제품소개서 PDF를 확인하실 수 있습니다.</p>
+                    <div class="footer-btn-group">
+                        <a href="docs/Product_Brochure.pdf" target="_blank" download class="btn btn-primary" style="width: 100%; padding: 12px 20px; font-size: 14px;">제품소개서 다운로드 (PDF)</a>
+                        <a href="contact.html" class="btn-footer-outline">도입 및 기술 문의하기</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>이음코어 (IEUMCORE) | 경상남도 창원시 마산합포구 합포로 183-1 2층 | TEL: 010-5168-8777 | EMAIL: contact@ieumcore.co.kr</p>
+                <p>&copy; 2026 IEUMCORE. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navRight = document.getElementById('navRight');
+        if (mobileToggle && navRight) {
+            mobileToggle.addEventListener('click', () => {
+                navRight.classList.toggle('open');
+            });
+        }
+
+        const inquiryForm = document.getElementById('inquiryForm');
+        if (inquiryForm) {
+            inquiryForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const company = document.getElementById('company').value.trim();
+                const name = document.getElementById('name').value.trim();
+                const topic = document.getElementById('topic').value;
+                const message = document.getElementById('message').value.trim();
+
+                const subject = encodeURIComponent(`[AGBS ${topic}] ${company} - ${name}`);
+                const body = encodeURIComponent(
+                    `기관/기업명: ${company}\n담당자/연락처: ${name}\n문의 구분: ${topic}\n\n문의 내용:\n${message}`
+                );
+                window.location.href = `mailto:contact@ieumcore.co.kr?subject=${subject}&body=${body}`;
+            });
+        }
+    </script>
+</body>
+</html>

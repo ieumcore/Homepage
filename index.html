@@ -3,27 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>이음코어 (IEUMCORE) - 데이터 보호, 이젠 격리가 최선입니다</title>
+    <title>이음코어 (IEUMCORE) - AGBS : 백업데이터 보호를 위한 격리 자동화 장치</title>
     
     <!-- SEO 기본 메타태그 -->
-    <meta name="description" content="랜섬웨어 백업 동시 감염 원천 차단. 하드웨어 릴레이 물리적 격리와 2차 동기화를 제공하는 에어갭 백업 어플라이언스 AGBS.">
-    <meta name="keywords" content="에어갭백업, 물리적에어갭, 랜섬웨어백업보호, AGBS, 이음코어, 하드웨어인터락, 네트워크격리, NAS백업보호, 망분리백업">
+    <meta name="description" content="기존 인프라를 100% 재활용하며, '보안'이 아닌 '0V 물리 보호'를 구현하는 1U 물리 에어갭 시스템 AGBS.">
+    <meta name="keywords" content="에어갭백업, 물리적에어갭, 0V물리보호, 랜섬웨어백업보호, AGBS, 이음코어, 하드웨어인터락, 네트워크격리, NAS백업보호, 사이버복원력">
     <meta name="author" content="이음코어 (IEUMCORE)">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.ieumcore.co.kr">
 
-    <!-- Open Graph (카카오톡, 슬랙, SNS 링크 미리보기 카드) -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="이음코어 | 에어갭 백업 어플라이언스 AGBS">
-    <meta property="og:description" content="데이터 보호, 이젠 격리가 최선입니다. 소프트웨어 방어가 아닌 하드웨어 릴레이 물리적 선로 차단으로 완성하는 무인 에어갭 백업.">
+    <meta property="og:title" content="이음코어 | AGBS : 백업데이터 보호를 위한 격리 자동화 장치">
+    <meta property="og:description" content="기존 인프라를 100% 재활용하며, '보안'이 아닌 '0V 물리 보호'를 구현하는 1U 에어갭 시스템.">
     <meta property="og:url" content="https://www.ieumcore.co.kr">
     <meta property="og:site_name" content="이음코어">
     <meta property="og:image" content="https://www.ieumcore.co.kr/images/logo.png">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="이음코어 AGBS | 물리적 에어갭 백업 어플라이언스">
-    <meta name="twitter:description" content="하드웨어 릴레이 기반 물리적 네트워크 단절 및 2차 격리 동기화 시스템.">
+    <meta name="twitter:title" content="이음코어 AGBS | 백업데이터 보호를 위한 격리 자동화 장치">
+    <meta name="twitter:description" content="220V 하드웨어 인터락 기반 0V 물리 단선 및 폐쇄망 Pull 동기화 시스템.">
     <meta name="twitter:image" content="https://www.ieumcore.co.kr/images/logo.png">
 
     <!-- Favicon -->
@@ -42,6 +42,7 @@
             --text-muted: #64748b;
             --bg-light: #f8fafc;
             --bg-white: #ffffff;
+            --border-color: #e2e8f0;
             --state-a: #2563eb;
             --state-b: #059669;
         }
@@ -64,16 +65,16 @@
             color: inherit;
         }
 
-        /* Header */
+        /* Common Header */
         header {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
-            height: 90px;
-            background: rgba(255, 255, 255, 0.95);
+            height: 84px;
+            background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(8px);
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid var(--border-color);
             z-index: 1000;
             display: flex;
             align-items: center;
@@ -98,26 +99,70 @@
         }
 
         .logo img {
-            height: 56px;
+            height: 50px;
             width: auto;
             object-fit: contain;
         }
 
-        .nav-menu {
+        .nav-right {
             display: flex;
-            gap: 32px;
-            list-style: none;
-            font-weight: 600;
-            font-size: 16px;
+            align-items: center;
+            gap: 28px;
         }
 
-        .nav-menu a:hover {
+        .nav-menu {
+            display: flex;
+            gap: 26px;
+            list-style: none;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .nav-menu a {
+            padding: 6px 2px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
             color: var(--primary);
+        }
+
+        .nav-menu a.active {
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .btn-nav-pdf {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 16px;
+            background-color: var(--navy-dark);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-nav-pdf:hover {
+            background-color: var(--primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--navy-dark);
         }
 
         /* Hero Section */
         .hero {
-            padding-top: 180px;
+            padding-top: 170px;
             padding-bottom: 100px;
             background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
             color: #ffffff;
@@ -136,15 +181,15 @@
             font-size: 14px;
             font-weight: 700;
             margin-bottom: 24px;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
         }
 
         .hero h1 {
-            font-size: 48px;
+            font-size: 46px;
             font-weight: 800;
-            line-height: 1.25;
-            margin-bottom: 20px;
-            letter-spacing: -0.5px;
+            line-height: 1.28;
+            margin-bottom: 22px;
+            letter-spacing: -0.6px;
         }
 
         .hero h1 span {
@@ -152,23 +197,25 @@
         }
 
         .hero p {
-            font-size: 20px;
-            color: #94a3b8;
-            max-width: 760px;
+            font-size: 19px;
+            color: #cbd5e1;
+            max-width: 780px;
             margin: 0 auto 40px;
-            line-height: 1.6;
+            line-height: 1.65;
         }
 
         .hero-actions {
             display: flex;
             justify-content: center;
-            gap: 16px;
+            flex-wrap: wrap;
+            gap: 14px;
         }
 
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            gap: 8px;
             padding: 14px 28px;
             font-size: 16px;
             font-weight: 700;
@@ -191,46 +238,71 @@
         .btn-secondary {
             background-color: rgba(255, 255, 255, 0.1);
             color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.25);
         }
 
         .btn-secondary:hover {
-            background-color: rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.18);
+            transform: translateY(-2px);
         }
 
         /* Section Global */
         section {
-            padding: 100px 0;
+            padding: 96px 0;
         }
 
         .section-header {
             text-align: center;
-            margin-bottom: 60px;
+            margin-bottom: 52px;
         }
 
         .section-header .tag {
             color: var(--primary);
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 1px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             display: block;
         }
 
         .section-header h2 {
-            font-size: 36px;
+            font-size: 34px;
             font-weight: 800;
             color: var(--navy-dark);
             letter-spacing: -0.5px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .section-header p {
-            font-size: 18px;
+            font-size: 17px;
             color: var(--text-muted);
-            max-width: 680px;
+            max-width: 700px;
             margin: 0 auto;
+        }
+
+        /* Visual Showcase Card */
+        .visual-frame {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+            margin-bottom: 40px;
+        }
+
+        .visual-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .visual-caption {
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 12px;
         }
 
         /* Problem & Solution */
@@ -241,15 +313,15 @@
         .compare-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 32px;
+            gap: 28px;
         }
 
         .compare-card {
             background: #ffffff;
-            padding: 40px;
+            padding: 36px;
             border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--border-color);
         }
 
         .compare-card.bad {
@@ -261,9 +333,14 @@
         }
 
         .compare-card h3 {
-            font-size: 22px;
+            font-size: 21px;
             font-weight: 700;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
+        }
+
+        .compare-card > p {
+            color: var(--text-muted);
+            font-size: 15px;
         }
 
         .compare-card ul {
@@ -273,10 +350,10 @@
 
         .compare-card ul li {
             position: relative;
-            padding-left: 28px;
-            margin-bottom: 14px;
-            color: #475569;
-            font-size: 16px;
+            padding-left: 26px;
+            margin-bottom: 13px;
+            color: #334155;
+            font-size: 15px;
         }
 
         .compare-card.bad ul li::before {
@@ -295,41 +372,22 @@
             font-weight: 800;
         }
 
-        /* Architecture Diagram Section */
-        .architecture {
+        /* Operation Overview */
+        .operation-overview {
             background-color: #ffffff;
-        }
-
-        .diagram-container {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 20px;
-            padding: 24px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 40px;
-            overflow-x: auto;
-        }
-
-        .diagram-container svg {
-            max-width: 1000px;
-            width: 100%;
-            height: auto;
-            display: block;
         }
 
         .state-cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 24px;
+            margin-bottom: 36px;
         }
 
         .state-card {
             padding: 32px;
             border-radius: 14px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--border-color);
         }
 
         .state-card.state-a {
@@ -345,95 +403,132 @@
         .state-card h4 {
             font-size: 18px;
             font-weight: 700;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .state-card.state-a h4 { color: var(--state-a); }
         .state-card.state-b h4 { color: var(--state-b); }
 
         .state-card p {
-            color: #475569;
+            color: #334155;
             font-size: 15px;
-            line-height: 1.6;
+            line-height: 1.65;
         }
 
-        /* Key Features */
-        .features {
+        .center-cta {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn-outline-dark {
+            background-color: #ffffff;
+            color: var(--navy-dark);
+            border: 1.5px solid #cbd5e1;
+        }
+
+        .btn-outline-dark:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Explore Pages Grid */
+        .explore-pages {
             background-color: var(--bg-light);
         }
 
-        .feature-grid {
+        .page-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 24px;
         }
 
-        .feature-item {
+        .page-card {
             background: #ffffff;
             padding: 32px;
             border-radius: 14px;
-            border: 1px solid #e2e8f0;
-            transition: transform 0.2s ease;
-        }
-
-        .feature-item:hover {
-            transform: translateY(-5px);
-        }
-
-        .feature-item .icon-box {
-            width: 50px;
-            height: 50px;
-            background: rgba(0, 163, 224, 0.1);
-            color: var(--primary);
-            border-radius: 10px;
+            border: 1px solid var(--border-color);
             display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            margin-bottom: 20px;
-            font-weight: 800;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .feature-item h3 {
-            font-size: 18px;
+        .page-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+            border-color: var(--primary);
+        }
+
+        .page-card .card-tag {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .page-card h3 {
+            font-size: 19px;
             font-weight: 700;
             margin-bottom: 10px;
             color: var(--navy-dark);
         }
 
-        .feature-item p {
+        .page-card p {
             color: var(--text-muted);
-            font-size: 15px;
+            font-size: 14px;
+            margin-bottom: 20px;
         }
 
-        /* Contact Footer */
+        .page-card .card-link {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        /* Common Footer */
         footer {
             background-color: var(--navy-dark);
             color: #94a3b8;
-            padding: 80px 0 40px;
+            padding: 76px 0 36px;
         }
 
         .footer-grid {
             display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 60px;
-            margin-bottom: 60px;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 48px;
+            margin-bottom: 52px;
         }
 
         .footer-info h3 {
             color: #ffffff;
             font-size: 20px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .footer-info p {
             font-size: 15px;
             line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
         }
 
         .contact-box {
             background: var(--navy-card);
-            padding: 30px;
+            padding: 28px;
             border-radius: 14px;
             border: 1px solid #334155;
         }
@@ -441,48 +536,117 @@
         .contact-box h4 {
             color: #ffffff;
             font-size: 18px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .contact-box p {
             font-size: 14px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             color: #cbd5e1;
+        }
+
+        .footer-btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-footer-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            color: #ffffff;
+            background: transparent;
+            transition: all 0.2s ease;
+        }
+
+        .btn-footer-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
         }
 
         .footer-bottom {
             border-top: 1px solid #334155;
-            padding-top: 30px;
+            padding-top: 28px;
             text-align: center;
-            font-size: 14px;
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 900px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-right {
+                position: fixed;
+                top: 84px;
+                left: 0;
+                right: 0;
+                background: #ffffff;
+                border-bottom: 1px solid var(--border-color);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px 24px;
+                gap: 16px;
+                display: none;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            }
+
+            .nav-right.open {
+                display: flex;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                gap: 14px;
+                width: 100%;
+            }
+
+            .btn-nav-pdf {
+                width: 100%;
+                justify-content: center;
+            }
         }
 
         @media (max-width: 768px) {
-            header { height: 75px; }
-            .logo img { height: 44px; }
-            .hero { padding-top: 140px; }
-            .hero h1 { font-size: 32px; }
+            header { height: 74px; }
+            .nav-right { top: 74px; }
+            .logo img { height: 42px; }
+            .hero { padding-top: 136px; padding-bottom: 76px; }
+            .hero h1 { font-size: 30px; }
             .hero p { font-size: 16px; }
-            .nav-menu { display: none; }
-            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+            .section-header h2 { font-size: 26px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Navigation -->
+    <!-- Common Header -->
     <header>
         <div class="container">
             <div class="nav-inner">
-                <a href="#" class="logo">
+                <a href="index.html" class="logo">
                     <img src="images/logo.png" alt="이음코어 로고">
                 </a>
-                <ul class="nav-menu">
-                    <li><a href="#about">솔루션 개요</a></li>
-                    <li><a href="#architecture">동작 원리</a></li>
-                    <li><a href="#features">핵심 기술</a></li>
-                    <li><a href="#contact">도입 문의</a></li>
-                </ul>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="메뉴 열기">☰</button>
+                <div class="nav-right" id="navRight">
+                    <ul class="nav-menu">
+                        <li><a href="index.html" class="active">홈</a></li>
+                        <li><a href="how-it-works.html">동작 원리</a></li>
+                        <li><a href="product.html">제품·기술</a></li>
+                        <li><a href="resilience.html">사이버복원력</a></li>
+                        <li><a href="contact.html">도입 문의</a></li>
+                    </ul>
+                    <a href="docs/Product_Brochure.pdf" target="_blank" download class="btn-nav-pdf">제품소개서 (PDF)</a>
+                </div>
             </div>
         </div>
     </header>
@@ -490,233 +654,182 @@
     <!-- Main Hero -->
     <section class="hero">
         <div class="container">
-            <span class="hero-badge">Air-Gap Backup Support Appliance</span>
-            <h1>데이터 보호,<br><span>이젠 격리가 최선입니다.</span></h1>
+            <span class="hero-badge">ICT·전력 융복합 물리 망분리 솔루션</span>
+            <h1>AGBS :<br><span>백업데이터 보호를 위한 격리 자동화 장치</span></h1>
             <p>
-                랜섬웨어 감염 시에도 백업 스토리지는 완벽하게 보호되어야 합니다.<br>
-                하드웨어 인터락 기반 물리적 에어갭(Air-Gap) 자동화 솔루션 <strong>AGBS</strong>
+                기존 인프라를 100% 재활용하며, <strong>'보안'이 아닌 '0V 물리 보호'</strong>를 구현하는 1U 에어갭 시스템.<br>
+                소프트웨어 방어가 뚫리더라도 전원과 회선이 끊긴 물리 금고는 마지막 원본 데이터를 지킵니다.
             </p>
             <div class="hero-actions">
-                <a href="#architecture" class="btn btn-primary">동작 원리 살펴보기</a>
-                <a href="#contact" class="btn btn-secondary">도입 문의하기</a>
+                <a href="how-it-works.html" class="btn btn-primary">동작 원리 살펴보기</a>
+                <a href="docs/Product_Brochure.pdf" target="_blank" download class="btn btn-secondary">제품소개서 다운로드 (PDF)</a>
             </div>
         </div>
     </section>
 
     <!-- Problem & Solution -->
-    <section id="about" class="problem-solution">
+    <section class="problem-solution">
         <div class="container">
             <div class="section-header">
-                <span class="tag">Why Air-Gap?</span>
-                <h2>상시 연결된 백업은 안전하지 않습니다</h2>
-                <p>소프트웨어적 차단만으로는 지능형 랜섬웨어의 동시 감염 공격을 막을 수 없습니다.</p>
+                <span class="tag">Why 0V Physical Air-Gap?</span>
+                <h2>백업을 해뒀는데, 왜 복구가 안 될까?</h2>
+                <p>상시 연결된 백업 환경에서는 1차 침해 시 백업 저장소와 스냅샷까지 동시에 파괴됩니다.</p>
             </div>
+
+            <div class="visual-frame">
+                <img src="images/backup-market-risk-v2.png" alt="기존 백업 시장의 구조적 한계와 취약점 비교">
+                <p class="visual-caption">상시 연결된 네트워크·클라우드 백업의 동시 감염 위험과 기존 수동·테이프 방식의 한계</p>
+            </div>
+
             <div class="compare-grid">
                 <div class="compare-card bad">
-                    <h3>기존 소프트웨어 백업의 위험</h3>
-                    <p>네트워크가 항상 연결되어 있어 1차 감염 시 백업본까지 표적이 됩니다.</p>
+                    <h3>상시 연결 및 논리적 통제의 한계</h3>
+                    <p>네트워크와 전원이 살아 있는 한 완벽한 격리는 불가능합니다.</p>
                     <ul>
-                        <li>운영 서버 감염 시 백업 스토리지 동시 암호화</li>
-                        <li>백업 계정 탈취 시 백업본 원격 삭제 및 변조 위험</li>
-                        <li>네트워크 경로를 통한 2차 랜섬웨어 확산</li>
+                        <li>운영 서버 감염 시 연결된 백업 저장소 동시 암호화</li>
+                        <li>관리자 권한 탈취 및 시스템 날짜 변조 시 논리적 불변(WORM) 무력화</li>
+                        <li>수동 분리(외장하드)의 인적 누락 및 LTO 테이프의 높은 비용·복구 병목</li>
                     </ul>
                 </div>
                 <div class="compare-card good">
-                    <h3>이음코어 AGBS 물리적 격리</h3>
-                    <p>하드웨어 릴레이를 통해 백업 경로를 물리적으로 단선(Air-Gap)합니다.</p>
+                    <h3>이음코어 AGBS의 0V 물리 단선 보호</h3>
+                    <p>스위치 OFF(꺼짐) 상태에 안전 역할을 부여해 공격 경로 자체를 소멸시킵니다.</p>
                     <ul>
-                        <li><strong>물리적 하드웨어 차단:</strong> 평상시 외부망과 완벽 단절</li>
-                        <li><strong>격리 동기화:</strong> 독립망 내 안전한 데이터 수집</li>
-                        <li><strong>하드웨어 인터락:</strong> 두 경로의 동시 연결 원천 방지</li>
+                        <li><strong>220V 하드웨어 인터락:</strong> 외부망 경로와 독립망 경로의 동시 통전 0.0%</li>
+                        <li><strong>0V 완전 차단:</strong> 백업 시점 외 평상시 99% 시간 동안 물리적 선로·전원 단절</li>
+                        <li><strong>폐쇄망 Pull 동기화:</strong> 외부 차단 상태에서 2차 금고 NAS가 능동 수집</li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Architecture / How it Works -->
-    <section id="architecture" class="architecture">
+    <!-- Operation Overview -->
+    <section class="operation-overview">
         <div class="container">
             <div class="section-header">
-                <span class="tag">How it Works</span>
-                <h2>AGBS 아키텍처 및 동작 메커니즘</h2>
-                <p>백업 전후로 스위치를 자동 전환하여 물리적 에어갭 환경을 완성합니다.</p>
+                <span class="tag">Core Mechanism</span>
+                <h2>움직이는 다리(브리지) 교차 격리 메커니즘</h2>
+                <p>기존 NAS와 백업 소프트웨어를 교체하지 않고 Pre/Post 명령 연동만으로 무인 물리 격리를 완성합니다.</p>
             </div>
 
-            <!-- Inline SVG Diagram -->
-            <div class="diagram-container">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 550" width="100%" height="100%" style="background:#ffffff; font-family:'Pretendard', 'Malgun Gothic', sans-serif;">
-                  <!-- 전체 테두리 -->
-                  <rect x="10" y="10" width="980" height="530" rx="12" fill="#ffffff" stroke="#333333" stroke-width="2"/>
-                  
-                  <!-- 상단 메인 타이틀 -->
-                  <text x="500" y="45" font-size="22" font-weight="bold" text-anchor="middle" fill="#111827">Air-Gap Backup Support Appliance</text>
-                  <line x1="20" y1="65" x2="980" y2="65" stroke="#e5e7eb" stroke-width="2"/>
-                
-                  <!-- 상단 중앙: AGBS 제어 유닛 -->
-                  <rect x="360" y="85" width="280" height="90" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
-                  <text x="500" y="120" font-size="15" font-weight="bold" text-anchor="middle" fill="#0f172a">AGBS 제어 유닛 (MCU &amp; 릴레이)</text>
-                  <text x="500" y="142" font-size="12" text-anchor="middle" fill="#475569">※ 두 경로의 동시 연결을 하드웨어 레벨에서 완전 차단</text>
-                
-                  <!-- 좌우 분기 라인 -->
-                  <path d="M 430 175 L 430 205 L 250 205 L 250 225" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arrow-blue)"/>
-                  <path d="M 570 175 L 570 205 L 750 205 L 750 225" stroke="#059669" stroke-width="2.5" fill="none" marker-end="url(#arrow-green)"/>
-                  <text x="200" y="200" font-size="11" font-weight="bold" fill="#2563eb">경로 1 활성화 (백업 수신)</text>
-                  <text x="680" y="200" font-size="11" font-weight="bold" fill="#059669">경로 2 활성화 (격리 동기화)</text>
-                
-                  <!-- ================= 좌측: 상태 A ================= -->
-                  <rect x="35" y="230" width="445" height="290" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
-                  <rect x="35" y="230" width="445" height="35" rx="10" fill="#dbeafe"/>
-                  <text x="257" y="253" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e40af">[상태 A] 사전 백업 단계 (Pre Job ~ Main Job)</text>
-                
-                  <!-- #1 스위치 -->
-                  <rect x="150" y="280" width="215" height="40" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
-                  <circle cx="170" cy="300" r="5" fill="#22c55e"/>
-                  <text x="265" y="305" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e3a8a">#1 스위치 ON (내부 업무망)</text>
-                
-                  <!-- 운영 서버 & #1 NAS -->
-                  <rect x="65" y="370" width="120" height="70" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
-                  <text x="125" y="400" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">운영 서버</text>
-                  <text x="125" y="420" font-size="11" text-anchor="middle" fill="#64748b">(ERP / DB / MES)</text>
-                
-                  <rect x="330" y="370" width="120" height="70" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
-                  <text x="390" y="400" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e40af">기업 #1 NAS</text>
-                  <text x="390" y="420" font-size="11" text-anchor="middle" fill="#2563eb">(기본 백업 저장소)</text>
-                
-                  <!-- 좌측 연결선 -->
-                  <path d="M 210 320 L 210 350 L 125 350 L 125 370" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
-                  <path d="M 305 320 L 305 350 L 390 350 L 390 370" stroke="#2563eb" stroke-width="2" fill="none"/>
-                  
-                  <!-- 데이터 전송 흐름 (Push) -->
-                  <path d="M 185 405 L 320 405" stroke="#2563eb" stroke-width="2" stroke-dasharray="4" fill="none" marker-end="url(#arrow-blue)"/>
-                  <text x="257" y="395" font-size="11" font-weight="bold" text-anchor="middle" fill="#1d4ed8">기본 데이터 백업 전송</text>
-                
-                  <!-- 좌측 설명 -->
-                  <text x="257" y="475" font-size="11" text-anchor="middle" fill="#334155">• #1 NAS가 내부망에 연결되어 백업 데이터 수신</text>
-                  <text x="257" y="495" font-size="11" text-anchor="middle" fill="#64748b">• 이 시간 동안 #2 독립망은 완전 차단 상태 유지</text>
-                
-                  <!-- ================= 우측: 상태 B ================= -->
-                  <rect x="520" y="230" width="445" height="290" rx="10" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
-                  <rect x="520" y="230" width="445" height="35" rx="10" fill="#dcfce7"/>
-                  <text x="742" y="253" font-size="14" font-weight="bold" text-anchor="middle" fill="#166534">[상태 B] 격리 및 동기화 단계 (Post Job)</text>
-                
-                  <!-- #2 스위치 -->
-                  <rect x="635" y="280" width="215" height="40" rx="6" fill="#ffffff" stroke="#059669" stroke-width="2"/>
-                  <circle cx="655" cy="300" r="5" fill="#22c55e"/>
-                  <text x="750" y="305" font-size="13" font-weight="bold" text-anchor="middle" fill="#065f46">#2 스위치 ON (격리 독립망)</text>
-                
-                  <!-- #1 NAS & #2 NAS -->
-                  <rect x="550" y="370" width="120" height="70" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
-                  <text x="610" y="400" font-size="13" font-weight="bold" text-anchor="middle" fill="#334155">기업 #1 NAS</text>
-                  <text x="610" y="420" font-size="11" text-anchor="middle" fill="#dc2626">(외부망 완전 차단됨)</text>
-                
-                  <rect x="815" y="370" width="120" height="70" rx="6" fill="#ffffff" stroke="#059669" stroke-width="2"/>
-                  <text x="875" y="400" font-size="13" font-weight="bold" text-anchor="middle" fill="#166534">격리된 #2 NAS</text>
-                  <text x="875" y="420" font-size="11" text-anchor="middle" fill="#059669">(최후 보루 / 스냅샷)</text>
-                
-                  <!-- 우측 연결선 -->
-                  <path d="M 695 320 L 695 350 L 610 350 L 610 370" stroke="#059669" stroke-width="2" fill="none"/>
-                  <path d="M 790 320 L 790 350 L 875 350 L 875 370" stroke="#059669" stroke-width="2" fill="none"/>
-                
-                  <!-- 데이터 동기화 흐름 -->
-                  <path d="M 670 405 L 805 405" stroke="#059669" stroke-width="2.5" fill="none" marker-end="url(#arrow-green)"/>
-                  <text x="742" y="395" font-size="11" font-weight="bold" text-anchor="middle" fill="#047857">데이터 동기화</text>
-                
-                  <!-- 우측 설명 -->
-                  <text x="742" y="475" font-size="11" text-anchor="middle" fill="#334155">• #1 NAS를 내부망에서 물리 차단 (에어갭 완성)</text>
-                  <text x="742" y="495" font-size="11" text-anchor="middle" fill="#166534">• #1 NAS 침해 시에도 #2 격리본·스냅샷으로 즉각 복구 가능</text>
-                
-                  <!-- 화살표 마커 정의 -->
-                  <defs>
-                    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
-                    </marker>
-                    <marker id="arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
-                    </marker>
-                    <marker id="arrow-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
-                    </marker>
-                  </defs>
-                </svg>
+            <div class="visual-frame">
+                <img src="images/agbs-operation-v2.png" alt="AGBS 2단계 교차 격리 작동 원리">
+                <p class="visual-caption">1단계 내부망 백업 수신(2차 금고 0V 차단) → 2단계 내부망 0V 단절 후 폐쇄망 Pull 이관</p>
             </div>
 
-            <!-- 2-Step Explanation -->
             <div class="state-cards">
                 <div class="state-card state-a">
-                    <h4>[상태 A] 사전 백업 단계 (Pre Job ~ Main Job)</h4>
+                    <h4>1단계 · 내부망 백업 (Pre-Job ~ Main-Job)</h4>
                     <p>
-                        <strong>#1 스위치 ON (내부 업무망 연결)</strong><br>
-                        운영 서버(ERP/DB/MES)에서 기업 #1 NAS로 기본 백업 데이터를 전송합니다. 이 시간 동안 #2 격리 독립망은 하드웨어적으로 완전 차단됩니다.
+                        <strong>2차 안전 금고 0V 완전 차단</strong><br>
+                        내부 업무망과 1차 NAS만 한시적으로 연결하여 기존 백업 SW로 데이터를 수신합니다. 이 시간 동안 2차 금고 경로는 하드웨어 레벨에서 완전히 끊어져 있습니다.
                     </p>
                 </div>
                 <div class="state-card state-b">
-                    <h4>[상태 B] 격리 및 동기화 단계 (Post Job)</h4>
+                    <h4>2단계 · 폐쇄망 Pull 이관 (Post-Job)</h4>
                     <p>
-                        <strong>#2 스위치 ON (격리 독립망 연결)</strong><br>
-                        #1 NAS를 내부망에서 물리적으로 차단하여 에어갭을 완성합니다. 최후의 보루인 #2 NAS가 독립망 내에서 데이터를 동기화하여 안전하게 복제합니다.
+                        <strong>내부망 0V 단절 후 능동 수집</strong><br>
+                        백업 완료 즉시 1차 NAS의 내부망 경로를 물리적으로 끊어낸 뒤, 외부 경로가 봉쇄된 독립 폐쇄망 내에서 2차 NAS가 데이터를 Pull 방식으로 안전하게 수집합니다.
                     </p>
                 </div>
             </div>
+
+            <div class="center-cta">
+                <a href="diagram.html" target="_blank" class="btn btn-primary">인터랙티브 동작 시연 보기</a>
+                <a href="how-it-works.html" class="btn btn-outline-dark">동작 원리 상세 보기</a>
+            </div>
         </div>
     </section>
 
-    <!-- Key Features -->
-    <section id="features" class="features">
+    <!-- Explore Subpages -->
+    <section class="explore-pages">
         <div class="container">
             <div class="section-header">
-                <span class="tag">Key Features</span>
-                <h2>타협 없는 하드웨어 신뢰성</h2>
-                <p>엔터프라이즈 환경을 위한 견고한 설계와 직관적인 통합을 제공합니다.</p>
+                <span class="tag">Explore AGBS</span>
+                <h2>기술 구조부터 도입 검토까지 한눈에 확인하세요</h2>
+                <p>필요한 정보를 주제별 페이지에서 자세히 살펴보실 수 있습니다.</p>
             </div>
-            <div class="feature-grid">
-                <div class="feature-item">
-                    <div class="icon-box">⚡</div>
-                    <h3>물리적 경로 격리</h3>
-                    <p>독자적인 하드웨어 설계를 통해 어떤 상황에서도 두 네트워크 경로가 동시 연결되지 않도록 물리 레벨에서 완벽히 분리합니다.</p>
-                </div>
-                <div class="feature-item">
-                    <div class="icon-box">🛡️</div>
-                    <h3>단방향 데이터 보호</h3>
-                    <p>백업 데이터의 흐름을 안전하게 제어하여 랜섬웨어의 2차 전파 및 외부 침입 위협을 원천 차단합니다.</p>
-                </div>
-                <div class="feature-item">
-                    <div class="icon-box">⚙️</div>
-                    <h3>전용 독립 제어 엔진</h3>
-                    <p>외부 운영체제 의존성 없는 전용 하드웨어 아키텍처로 외부 공격 표면을 없애고 무중단 신뢰성을 보장합니다.</p>
-                </div>
-                <div class="feature-item">
-                    <div class="icon-box">🔄</div>
-                    <h3>기존 인프라 무중단 연동</h3>
-                    <p>기존에 운용 중인 기업의 백업 시스템 및 다양한 스토리지 환경(Synology, QNAP 등)과 유연하게 연동 가능합니다.</p>
-                </div>
+            <div class="page-grid">
+                <a href="how-it-works.html" class="page-card">
+                    <div>
+                        <span class="card-tag">HOW IT WORKS</span>
+                        <h3>교차 격리 및 인터락 원리</h3>
+                        <p>Pre-Job / Post-Job 상태 전환 구조와 220V 하드웨어 인터락 토폴로지를 상세히 안내합니다.</p>
+                    </div>
+                    <span class="card-link">자세히 보기 →</span>
+                </a>
+                <a href="product.html" class="page-card">
+                    <div>
+                        <span class="card-tag">PRODUCT &amp; IP</span>
+                        <h3>1U 하드웨어·관제·특허</h3>
+                        <p>강전·약전 차폐 1U 설계, 웹 관제 및 CLI 연동 화면, 등록특허 제10-2821755호를 확인하세요.</p>
+                    </div>
+                    <span class="card-link">자세히 보기 →</span>
+                </a>
+                <a href="resilience.html" class="page-card">
+                    <div>
+                        <span class="card-tag">CYBER RESILIENCE</span>
+                        <h3>사이버복원력과 물리 격리</h3>
+                        <p>논리적 불변 스토리지의 구조적 맹점과 0V 물리 단선이 복원력의 필수 조건인 이유를 짚습니다.</p>
+                    </div>
+                    <span class="card-link">자세히 보기 →</span>
+                </a>
+                <a href="contact.html" class="page-card">
+                    <div>
+                        <span class="card-tag">CONTACT &amp; POC</span>
+                        <h3>도입 상담 및 실물 시연</h3>
+                        <p>기존 NAS 인프라 기반 맞춤 구성 견적, 기술 검토 및 현장 실물 시연(PoC)을 문의하세요.</p>
+                    </div>
+                    <span class="card-link">문의하기 →</span>
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- Contact & Footer -->
-    <footer id="contact">
+    <!-- Common Footer -->
+    <footer>
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-info">
                     <h3>이음코어 | IEUMCORE</h3>
                     <p>
-                        데이터 보안과 인프라의 신뢰할 수 있는 연결을 만들어갑니다.<br>
-                        물리적 에어갭 백업 자동화 솔루션 AGBS 도입 및 파트너십 문의를 환영합니다.
+                        보안은 창과 방패의 싸움입니다. 창이 닿지 않는 0V 물리적 보호로 기업의 마지막 데이터를 지킵니다.<br>
+                        등록특허 제10-2821755호 (데이터 격리보관 자동화 시스템)
                     </p>
+                    <div class="footer-links">
+                        <a href="index.html">홈</a>
+                        <a href="how-it-works.html">동작 원리</a>
+                        <a href="product.html">제품·기술</a>
+                        <a href="resilience.html">사이버복원력</a>
+                        <a href="contact.html">도입 문의</a>
+                        <a href="diagram.html" target="_blank">동작 시연</a>
+                    </div>
                 </div>
                 <div class="contact-box">
-                    <h4>도입 및 기술 문의</h4>
-                    <p>제품 상담이나 기술 자료가 필요하시면 문의해 주세요.</p>
-                    <a href="mailto:contact@ieumcore.co.kr" class="btn btn-primary" style="width: 100%;">문의 메일 보내기</a>
+                    <h4>도입 상담 및 자료 다운로드</h4>
+                    <p>기술 검토, 실물 시연(PoC) 문의 및 제품소개서 PDF를 확인하실 수 있습니다.</p>
+                    <div class="footer-btn-group">
+                        <a href="docs/Product_Brochure.pdf" target="_blank" download class="btn btn-primary" style="width: 100%; padding: 12px 20px; font-size: 14px;">제품소개서 다운로드 (PDF)</a>
+                        <a href="contact.html" class="btn-footer-outline">도입 및 기술 문의하기</a>
+                    </div>
                 </div>
             </div>
-            <div class="footer-bottom" style="color: #64748b; font-size: 13px; line-height: 1.8;">
-                <p>경상남도 창원시 마산합포구 합포로 183-1 2층 | 이메일: contact@ieumcore.co.kr</p>
+            <div class="footer-bottom">
+                <p>이음코어 (IEUMCORE) | 경상남도 창원시 마산합포구 합포로 183-1 2층 | TEL: 010-5168-8777 | EMAIL: contact@ieumcore.co.kr</p>
                 <p>&copy; 2026 IEUMCORE. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
 
+    <script>
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navRight = document.getElementById('navRight');
+        if (mobileToggle && navRight) {
+            mobileToggle.addEventListener('click', () => {
+                navRight.classList.toggle('open');
+            });
+        }
+    </script>
 </body>
 </html>

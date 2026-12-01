@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>사이버복원력 - 이음코어 (IEUMCORE) AGBS</title>
+
+    <!-- SEO 기본 메타태그 -->
+    <meta name="description" content="상시 연결 백업과 불변 디스크(WORM)의 시스템 시간·논리적 한계를 짚고, 0V 물리 단선 기반 사이버복원력의 필요성을 다룹니다.">
+    <meta name="keywords" content="사이버복원력, 불변디스크한계, WORM취약점, 0V물리단선, 물리적에어갭, 랜섬웨어복원, 이음코어">
+    <meta name="author" content="이음코어 (IEUMCORE)">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.ieumcore.co.kr/resilience.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="사이버복원력 | 이음코어 AGBS">
+    <meta property="og:description" content="논리적 불변의 맹점을 넘어 0V 물리적 격리로 완성하는 실질적 사이버복원력.">
+    <meta property="og:url" content="https://www.ieumcore.co.kr/resilience.html">
+    <meta property="og:site_name" content="이음코어">
+    <meta property="og:image" content="https://www.ieumcore.co.kr/images/backup-market-risk-v2.png">
+
+    <!-- Favicon -->
+    <link rel="icon" href="images/favicon.png" type="image/png">
+
+    <!-- Pretendard WebFont -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+    <style>
+        :root {
+            --primary: #00A3E0;
+            --primary-dark: #0077A8;
+            --navy-dark: #0f172a;
+            --navy-card: #1e293b;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --border-color: #e2e8f0;
+            --alert-red: #dc2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+        }
+
+        body {
+            color: var(--text-main);
+            background-color: var(--bg-white);
+            line-height: 1.65;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Common Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 84px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 26px;
+            list-style: none;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .nav-menu a {
+            padding: 6px 2px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--primary);
+        }
+
+        .nav-menu a.active {
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .btn-nav-pdf {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 16px;
+            background-color: var(--navy-dark);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-nav-pdf:hover {
+            background-color: var(--primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--navy-dark);
+        }
+
+        /* Page Banner */
+        .page-banner {
+            padding-top: 148px;
+            padding-bottom: 72px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 14px;
+        }
+
+        .page-banner h1 {
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 14px;
+            letter-spacing: -0.5px;
+        }
+
+        .page-banner h1 span {
+            color: var(--primary);
+        }
+
+        .page-banner p {
+            font-size: 17px;
+            color: #cbd5e1;
+            max-width: 780px;
+        }
+
+        /* Sections */
+        section {
+            padding: 88px 0;
+        }
+
+        .bg-light-sec {
+            background-color: var(--bg-light);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header .tag {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--navy-dark);
+            margin-bottom: 12px;
+            letter-spacing: -0.4px;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 740px;
+            margin: 0 auto;
+        }
+
+        /* Immutable Disk Critique Card */
+        .critique-card {
+            background: #ffffff;
+            border: 1px solid #fecaca;
+            border-left: 6px solid var(--alert-red);
+            border-radius: 16px;
+            padding: 36px;
+            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+            margin-bottom: 36px;
+        }
+
+        .critique-card .alert-tag {
+            display: inline-block;
+            background: #fef2f2;
+            color: var(--alert-red);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .critique-card h3 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--navy-dark);
+            margin-bottom: 14px;
+        }
+
+        .critique-card p {
+            color: #334155;
+            font-size: 15px;
+            margin-bottom: 14px;
+        }
+
+        .critique-points {
+            list-style: none;
+            margin-top: 16px;
+        }
+
+        .critique-points li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 10px;
+            font-size: 15px;
+            color: #334155;
+        }
+
+        .critique-points li::before {
+            content: "!";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            line-height: 16px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--alert-red);
+        }
+
+        /* Visual Box */
+        .visual-box {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        }
+
+        .visual-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .visual-caption {
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        /* Paradigm Comparison */
+        .paradigm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+        }
+
+        .paradigm-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .paradigm-card.sw-limit {
+            border-top: 5px solid #94a3b8;
+        }
+
+        .paradigm-card.hw-0v {
+            border-top: 5px solid var(--primary);
+        }
+
+        .paradigm-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: 12px;
+        }
+
+        .paradigm-card p {
+            font-size: 15px;
+            color: #475569;
+        }
+
+        /* Common Footer */
+        footer {
+            background-color: var(--navy-dark);
+            color: #94a3b8;
+            padding: 76px 0 36px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 48px;
+            margin-bottom: 52px;
+        }
+
+        .footer-info h3 {
+            color: #ffffff;
+            font-size: 20px;
+            margin-bottom: 14px;
+        }
+
+        .footer-info p {
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .contact-box {
+            background: var(--navy-card);
+            padding: 28px;
+            border-radius: 14px;
+            border: 1px solid #334155;
+        }
+
+        .contact-box h4 {
+            color: #ffffff;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .contact-box p {
+            font-size: 14px;
+            margin-bottom: 18px;
+            color: #cbd5e1;
+        }
+
+        .footer-btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-footer-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            color: #ffffff;
+            background: transparent;
+            transition: all 0.2s ease;
+        }
+
+        .btn-footer-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            padding-top: 28px;
+            text-align: center;
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 900px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-right {
+                position: fixed;
+                top: 84px;
+                left: 0;
+                right: 0;
+                background: #ffffff;
+                border-bottom: 1px solid var(--border-color);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px 24px;
+                gap: 16px;
+                display: none;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            }
+
+            .nav-right.open {
+                display: flex;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                gap: 14px;
+                width: 100%;
+            }
+
+            .btn-nav-pdf {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header { height: 74px; }
+            .nav-right { top: 74px; }
+            .logo img { height: 42px; }
+            .page-banner { padding-top: 118px; padding-bottom: 52px; }
+            .page-banner h1 { font-size: 30px; }
+            .section-header h2 { font-size: 26px; }
+            .critique-card { padding: 24px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Common Header -->
+    <header>
+        <div class="container">
+            <div class="nav-inner">
+                <a href="index.html" class="logo">
+                    <img src="images/logo.png" alt="이음코어 로고">
+                </a>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="메뉴 열기">☰</button>
+                <div class="nav-right" id="navRight">
+                    <ul class="nav-menu">
+                        <li><a href="index.html">홈</a></li>
+                        <li><a href="how-it-works.html">동작 원리</a></li>
+                        <li><a href="product.html">제품·기술</a></li>
+                        <li><a href="resilience.html" class="active">사이버복원력</a></li>
+                        <li><a href="contact.html">도입 문의</a></li>
+                    </ul>
+                    <a href="docs/Product_Brochure.pdf" target="_blank" download class="btn-nav-pdf">제품소개서 (PDF)</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <p class="breadcrumb">홈 / 사이버복원력</p>
+            <h1>논리적 통제를 넘어,<br><span>0V 물리 격리</span>가 복원력의 기준입니다</h1>
+            <p>
+                상시 연결된 백업 환경과 이른바 '불변 디스크'가 가진 구조적 맹점을 짚고, 실제 침해·파괴 시나리오에서 작동하는 물리적 복원 체계를 제안합니다.
+            </p>
+        </div>
+    </section>
+
+    <!-- Immutable Disk Critique -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <span class="tag">Critical Blind Spot</span>
+                <h2>'불변 디스크'만 믿을 수 없는 이유</h2>
+                <p>네트워크와 시스템 계층이 살아 있는 상태에서의 논리적 잠금은 전제 조건이 흔들릴 때 무력화될 수 있습니다.</p>
+            </div>
+
+            <div class="critique-card">
+                <span class="alert-tag">STRUCTURAL LIMITATION</span>
+                <h3>불변 디스크는 시스템 날짜만 바뀌어도 불변이 풀릴 수 있습니다</h3>
+                <p>
+                    많은 현장에서 불변 스토리지(WORM·Immutable Storage)를 도입하며 복원력을 확보했다고 여깁니다. 그러나 보존 기한(Retention) 판정이 시스템 클럭이나 시간 동기화·관리 계층에 연동된 구조에서는 <strong>시스템 날짜가 보존 만료일 이후로 변경되는 순간 보존 기간이 끝난 것으로 간주되어 삭제·변조 통제가 풀릴 위험</strong>이 존재합니다.
+                </p>
+                <ul class="critique-points">
+                    <li><strong>시간·동기화 의존성:</strong> OS 클럭이나 NTP 시간 동기화·관리 경로가 흔들리면 논리적 보존 정책의 전제가 무너질 수 있습니다.</li>
+                    <li><strong>상시 연결 노출:</strong> 네트워크와 전원이 상시 연결된 환경에서는 계정 탈취, 제로데이 취약점, 설정 오류 등 논리적 공격면이 남아 있습니다.</li>
+                    <li><strong>현장 운영 격차:</strong> 전문 보안 인력과 고가 솔루션을 갖추기 어려운 중소기업·현장일수록 복구 불능 리스크가 고스란히 누적됩니다.</li>
+                </ul>
+            </div>
+
+            <div class="visual-box">
+                <img src="images/backup-market-risk-v2.png" alt="기존 백업 및 복원 대책의 구조적 취약점">
+                <p class="visual-caption">연결된 백업 저장소의 동시 감염 위험과 기존 방식의 구조적 한계</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Paradigm Shift -->
+    <section class="bg-light-sec">
+        <div class="container">
+            <div class="section-header">
+                <span class="tag">Resilience Paradigm</span>
+                <h2>'보안(SW 통제)'에서 '0V 물리 보호(HW 단선)'로</h2>
+                <p>복원력의 핵심은 침입을 막는 또 하나의 소프트웨어를 더하는 것이 아니라, 최후의 원본에 닿을 경로 자체를 끊어내는 것입니다.</p>
+            </div>
+
+            <div class="paradigm-grid">
+                <div class="paradigm-card sw-limit">
+                    <h3>논리적·소프트웨어적 통제 중심 접근</h3>
+                    <p>
+                        권한 제어, 정책 설정, 스냅샷·불변 기능 등으로 데이터를 보호하는 방식입니다. 의미 있는 보조 수단이지만, 연결 경로와 제어 계층이 열려 있는 한 잠재적 공격면에서 완전히 자유롭기 어렵습니다.
+                    </p>
+                </div>
+                <div class="paradigm-card hw-0v">
+                    <h3>0V 물리 단선 기반 에어갭 접근</h3>
+                    <p>
+                        백업 완료 후 경로와 전원을 물리적으로 끊어 0V 상태를 유지하고, 독립 폐쇄망에서 Pull 방식으로만 동기화하는 구조입니다. 외부 네트워크와 제어 계층이 닿지 않는 최후의 복구 보루를 확보합니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Common Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h3>이음코어 | IEUMCORE</h3>
+                    <p>
+                        보안은 창과 방패의 싸움입니다. 창이 닿지 않는 0V 물리적 보호로 기업의 마지막 데이터를 지킵니다.<br>
+                        등록특허 제10-2821755호 (데이터 격리보관 자동화 시스템)
+                    </p>
+                    <div class="footer-links">
+                        <a href="index.html">홈</a>
+                        <a href="how-it-works.html">동작 원리</a>
+                        <a href="product.html">제품·기술</a>
+                        <a href="resilience.html">사이버복원력</a>
+                        <a href="contact.html">도입 문의</a>
+                        <a href="diagram.html" target="_blank">동작 시연</a>
+                    </div>
+                </div>
+                <div class="contact-box">
+                    <h4>도입 상담 및 자료 다운로드</h4>
+                    <p>기술 검토, 실물 시연(PoC) 문의 및 제품소개서 PDF를 확인하실 수 있습니다.</p>
+                    <div class="footer-btn-group">
+                        <a href="docs/Product_Brochure.pdf" target="_blank" download class="btn btn-primary" style="width: 100%; padding: 12px 20px; font-size: 14px;">제품소개서 다운로드 (PDF)</a>
+                        <a href="contact.html" class="btn-footer-outline">도입 및 기술 문의하기</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>이음코어 (IEUMCORE) | 경상남도 창원시 마산합포구 합포로 183-1 2층 | TEL: 010-5168-8777 | EMAIL: contact@ieumcore.co.kr</p>
+                <p>&copy; 2026 IEUMCORE. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navRight = document.getElementById('navRight');
+        if (mobileToggle && navRight) {
+            mobileToggle.addEventListener('click', () => {
+                navRight.classList.toggle('open');
+            });
+        }
+    </script>
+</body>
+</html>
