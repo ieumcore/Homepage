@@ -6,7 +6,7 @@
     <title>도입 문의 - 이음코어 (IEUMCORE) AGBS</title>
 
     <!-- SEO 기본 메타태그 -->
-    <meta name="description" content="이음코어 AGBS 도입 상담, 기술 검토, 실물 시연(PoC), 맞춤 견적 및 파트너십 문의 안내.">
+    <meta name="description" content="이음코어 AGBS 도입 상담, 기술 검토, 실물 시연(PoC), 맞춤 견적 및 파트너십 문의 안내. 현재 개발·인증 고도화 중이며 2027년 정식 출시 예정입니다.">
     <meta name="keywords" content="AGBS도입문의, 물리적에어갭견적, PoC시연문의, 이음코어연락처, NAS백업격리문의">
     <meta name="author" content="이음코어 (IEUMCORE)">
     <meta name="robots" content="index, follow">
@@ -15,7 +15,7 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="도입 문의 | 이음코어 AGBS">
-    <meta property="og:description" content="기존 인프라 기반 맞춤 구성 상담, 기술 검토 및 실물 시연(PoC) 문의.">
+    <meta property="og:description" content="2027년 정식 출시 예정 · 기존 인프라 기반 맞춤 구성 상담, 기술 검토 및 실물 시연(PoC) 문의.">
     <meta property="og:url" content="https://www.ieumcore.co.kr/contact.html">
     <meta property="og:site_name" content="이음코어">
     <meta property="og:image" content="https://www.ieumcore.co.kr/images/logo.png">
@@ -39,7 +39,7 @@
             --border-color: #e2e8f0;
         }
 
-        * {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -166,6 +166,18 @@
             margin-bottom: 14px;
         }
 
+        .status-pill {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #7dd3fc;
+            background: rgba(0, 163, 224, 0.14);
+            border: 1px solid rgba(125, 211, 252, 0.45);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
         .page-banner h1 {
             font-size: 38px;
             font-weight: 800;
@@ -219,12 +231,36 @@
             margin: 0 auto;
         }
 
+        /* Pre-launch Notice */
+        .prelaunch-notice {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-left: 5px solid var(--primary);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 32px;
+            color: #0f172a;
+        }
+
+        .prelaunch-notice strong {
+            display: block;
+            font-size: 15px;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+        }
+
+        .prelaunch-notice p {
+            font-size: 14px;
+            color: #334155;
+            margin: 0;
+        }
+
         /* Inquiry Scope Cards */
         .scope-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 22px;
-            margin-bottom: 52px;
+            margin-bottom: 40px;
         }
 
         .scope-card {
@@ -561,9 +597,10 @@
     <section class="page-banner">
         <div class="container">
             <p class="breadcrumb">홈 / 도입 문의</p>
-            <h1>현장 인프라에 맞춘<br><span>물리 격리 구성 및 시연 문의</span></h1>
+            <span class="status-pill">2027년 정식 출시 예정 · 개발 및 인증 고도화 중</span>
+            <h1>현장 인프라에 맞춘<br><span>사전 기술 협의 및 시연 문의</span></h1>
             <p>
-                기존 백업 환경·NAS 구성 검토, 실물 시연(PoC), 맞춤 견적 및 파트너십 협의를 편하게 문의해 주세요.
+                AGBS 1U 어플라이언스는 2027년 정식 출시를 목표로 개발 및 KC 인증 절차를 진행 중입니다. 출시 전까지는 환경 검토, 기술 협의 및 PoC 일정을 중심으로 안내해 드립니다.
             </p>
         </div>
     </section>
@@ -580,12 +617,12 @@
                 <div class="scope-card">
                     <span class="num">02 · LIVE POC</span>
                     <h3>실물 시연(PoC) 및 기술 설명</h3>
-                    <p>스위치 전환·0V 단선과 동기화 시퀀스를 실제 구성 또는 시연 자료를 통해 확인하실 수 있습니다.</p>
+                    <p>스위치 전환·0V 단선과 동기화 시퀀스를 시제품 구성 또는 시연 자료를 통해 확인하실 수 있습니다.</p>
                 </div>
                 <div class="scope-card">
-                    <span class="num">03 · CUSTOM QUOTE</span>
-                    <h3>사업장 규모별 맞춤 견적</h3>
-                    <p>백업 용량과 네트워크 구성에 맞춰 과도한 교체 없이 도입할 수 있는 구성을 제안합니다.</p>
+                    <span class="num">03 · PRE-QUOTE</span>
+                    <h3>2027 출시 기준 사전 견적 협의</h3>
+                    <p>사업장 규모와 네트워크 토폴로지에 맞춘 도입 범위 및 예상 구성을 사전에 조율합니다.</p>
                 </div>
                 <div class="scope-card">
                     <span class="num">04 · PARTNERSHIP</span>
@@ -594,9 +631,14 @@
                 </div>
             </div>
 
+            <div class="prelaunch-notice">
+                <strong>출시 전 안내</strong>
+                <p>현재 상용 출고 전 단계로, 확정 단가 및 납기는 KC 인증 완료 및 2027년 정식 출시 시점에 최종 확정됩니다.</p>
+            </div>
+
             <div class="contact-layout">
                 <div class="inquiry-form-card">
-                    <h3>문의 메일 작성</h3>
+                    <h3>사전 문의 메일 작성</h3>
                     <p>작성하신 내용은 기본 메일 프로그램(<code>contact@ieumcore.co.kr</code>)과 연결됩니다.</p>
                     <form id="inquiryForm">
                         <div class="form-group">
@@ -610,7 +652,7 @@
                         <div class="form-group">
                             <label for="topic">문의 구분</label>
                             <select id="topic" name="topic">
-                                <option value="도입 상담 및 맞춤 견적">도입 상담 및 맞춤 견적</option>
+                                <option value="2027 출시 사전 협의 및 견적">2027 출시 사전 협의 및 견적</option>
                                 <option value="실물 시연(PoC) 및 기술 검토">실물 시연(PoC) 및 기술 검토</option>
                                 <option value="기존 NAS·백업 연동 문의">기존 NAS·백업 연동 문의</option>
                                 <option value="유통·총판 및 협력 파트너십">유통·총판 및 협력 파트너십</option>
@@ -618,7 +660,7 @@
                         </div>
                         <div class="form-group">
                             <label for="message">문의 내용</label>
-                            <textarea id="message" name="message" placeholder="사용 중인 스토리지/백업 환경, 희망 일정이나 궁금하신 점을 적어주세요."></textarea>
+                            <textarea id="message" name="message" placeholder="사용 중인 스토리지/백업 환경, 희망 검토 일정이나 궁금하신 점을 적어주세요."></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary" style="width: 100%;">메일 앱으로 문의 보내기</button>
                     </form>
@@ -626,6 +668,10 @@
 
                 <div class="info-panel">
                     <h3>이음코어 연락처</h3>
+                    <div class="info-item">
+                        <strong>출시 일정</strong>
+                        <span>2027년 정식 출시 예정 (개발·인증 진행 중)</span>
+                    </div>
                     <div class="info-item">
                         <strong>이메일</strong>
                         <a href="mailto:contact@ieumcore.co.kr">contact@ieumcore.co.kr</a>
@@ -668,11 +714,11 @@
                     </div>
                 </div>
                 <div class="contact-box">
-                    <h4>도입 상담 및 자료 다운로드</h4>
-                    <p>기술 검토, 실물 시연(PoC) 문의 및 제품소개서 PDF를 확인하실 수 있습니다.</p>
+                    <h4>사전 도입 상담 및 자료 다운로드</h4>
+                    <p>현재 개발·인증 고도화 중이며 2027년 정식 출시 예정입니다. 사전 기술 협의 및 소개서 PDF를 확인하실 수 있습니다.</p>
                     <div class="footer-btn-group">
                         <a href="docs/Product_Brochure.pdf" target="_blank" download class="btn btn-primary" style="width: 100%; padding: 12px 20px; font-size: 14px;">제품소개서 다운로드 (PDF)</a>
-                        <a href="contact.html" class="btn-footer-outline">도입 및 기술 문의하기</a>
+                        <a href="contact.html" class="btn-footer-outline">사전 도입 및 기술 문의하기</a>
                     </div>
                 </div>
             </div>
@@ -701,7 +747,7 @@
                 const topic = document.getElementById('topic').value;
                 const message = document.getElementById('message').value.trim();
 
-                const subject = encodeURIComponent(`[AGBS ${topic}] ${company} - ${name}`);
+                const subject = encodeURIComponent(`[AGBS 사전협의 · ${topic}] ${company} - ${name}`);
                 const body = encodeURIComponent(
                     `기관/기업명: ${company}\n담당자/연락처: ${name}\n문의 구분: ${topic}\n\n문의 내용:\n${message}`
                 );
