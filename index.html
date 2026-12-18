@@ -6,7 +6,7 @@
     <title>이음코어 (IEUMCORE) - AGBS : 백업데이터 보호를 위한 격리 자동화 장치</title>
     
     <!-- SEO 기본 메타태그 -->
-    <meta name="description" content="기존 인프라를 100% 재활용하며, '보안'이 아닌 '0V 물리 보호'를 구현하는 1U 물리 에어갭 시스템 AGBS.">
+    <meta name="description" content="기존 인프라를 100% 재활용하며, '보안'이 아닌 '0V 물리 보호'를 구현하는 1U 물리 에어갭 시스템 AGBS. 현재 개발·인증 고도화 중이며 2027년 정식 출시 예정입니다.">
     <meta name="keywords" content="에어갭백업, 물리적에어갭, 0V물리보호, 랜섬웨어백업보호, AGBS, 이음코어, 하드웨어인터락, 네트워크격리, NAS백업보호, 사이버복원력">
     <meta name="author" content="이음코어 (IEUMCORE)">
     <meta name="robots" content="index, follow">
@@ -15,7 +15,7 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="이음코어 | AGBS : 백업데이터 보호를 위한 격리 자동화 장치">
-    <meta property="og:description" content="기존 인프라를 100% 재활용하며, '보안'이 아닌 '0V 물리 보호'를 구현하는 1U 에어갭 시스템.">
+    <meta property="og:description" content="기존 인프라를 100% 재활용하며 '0V 물리 보호'를 구현하는 1U 에어갭 시스템. 2027년 정식 출시 예정.">
     <meta property="og:url" content="https://www.ieumcore.co.kr">
     <meta property="og:site_name" content="이음코어">
     <meta property="og:image" content="https://www.ieumcore.co.kr/images/logo.png">
@@ -23,7 +23,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="이음코어 AGBS | 백업데이터 보호를 위한 격리 자동화 장치">
-    <meta name="twitter:description" content="220V 하드웨어 인터락 기반 0V 물리 단선 및 폐쇄망 Pull 동기화 시스템.">
+    <meta name="twitter:description" content="220V 하드웨어 인터락 기반 0V 물리 단선 및 폐쇄망 Pull 동기화 시스템 (2027년 출시 예정).">
     <meta name="twitter:image" content="https://www.ieumcore.co.kr/images/logo.png">
 
     <!-- Favicon -->
@@ -47,7 +47,7 @@
             --state-b: #059669;
         }
 
-        * {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -200,8 +200,19 @@
             font-size: 19px;
             color: #cbd5e1;
             max-width: 780px;
-            margin: 0 auto 40px;
+            margin: 0 auto 20px;
             line-height: 1.65;
+        }
+
+        .hero-status {
+            display: inline-block;
+            font-size: 14px;
+            color: #93c5fd;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin-bottom: 36px;
         }
 
         .hero-actions {
@@ -654,12 +665,15 @@
     <!-- Main Hero -->
     <section class="hero">
         <div class="container">
-            <span class="hero-badge">ICT·전력 융복합 물리 망분리 솔루션</span>
+            <span class="hero-badge">ICT·전력 융복합 물리 망분리 솔루션 · 2027년 출시 예정</span>
             <h1>AGBS :<br><span>백업데이터 보호를 위한 격리 자동화 장치</span></h1>
             <p>
                 기존 인프라를 100% 재활용하며, <strong>'보안'이 아닌 '0V 물리 보호'</strong>를 구현하는 1U 에어갭 시스템.<br>
                 소프트웨어 방어가 뚫리더라도 전원과 회선이 끊긴 물리 금고는 마지막 원본 데이터를 지킵니다.
             </p>
+            <div class="hero-status">
+                현재 1U 하드웨어·KC 인증 고도화 단계이며, <strong>2027년 정식 출시 예정</strong>입니다.
+            </div>
             <div class="hero-actions">
                 <a href="how-it-works.html" class="btn btn-primary">동작 원리 살펴보기</a>
                 <a href="docs/Product_Brochure.pdf" target="_blank" download class="btn btn-secondary">제품소개서 다운로드 (PDF)</a>
@@ -778,8 +792,8 @@
                 <a href="contact.html" class="page-card">
                     <div>
                         <span class="card-tag">CONTACT &amp; POC</span>
-                        <h3>도입 상담 및 실물 시연</h3>
-                        <p>기존 NAS 인프라 기반 맞춤 구성 견적, 기술 검토 및 현장 실물 시연(PoC)을 문의하세요.</p>
+                        <h3>사전 도입 상담 및 기술 협의</h3>
+                        <p>2027년 정식 출시를 앞두고 환경 검토, 기술 협의 및 PoC 일정을 문의하세요.</p>
                     </div>
                     <span class="card-link">문의하기 →</span>
                 </a>
@@ -807,11 +821,11 @@
                     </div>
                 </div>
                 <div class="contact-box">
-                    <h4>도입 상담 및 자료 다운로드</h4>
-                    <p>기술 검토, 실물 시연(PoC) 문의 및 제품소개서 PDF를 확인하실 수 있습니다.</p>
+                    <h4>사전 도입 상담 및 자료 다운로드</h4>
+                    <p>현재 개발·인증 고도화 중이며 2027년 정식 출시 예정입니다. 사전 기술 협의 및 소개서 PDF를 확인하실 수 있습니다.</p>
                     <div class="footer-btn-group">
                         <a href="docs/Product_Brochure.pdf" target="_blank" download class="btn btn-primary" style="width: 100%; padding: 12px 20px; font-size: 14px;">제품소개서 다운로드 (PDF)</a>
-                        <a href="contact.html" class="btn-footer-outline">도입 및 기술 문의하기</a>
+                        <a href="contact.html" class="btn-footer-outline">사전 도입 및 기술 문의하기</a>
                     </div>
                 </div>
             </div>
